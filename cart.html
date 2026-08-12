@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошница - neuropsychia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+ <header class="site-header">
+        <div style="font-family: monospace; letter-spacing: 3px; font-weight: 900; font-size: 20px;">
+            <span style="color: #ff5722;">n</span><span style="color: #3498db;">e</span><span style="color: #2ecc71;">u</span><span style="color: #f1c40f;">r</span><span style="color: #9b59b6;">o</span><span style="color: #fff;">psychia</span>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Начало</a>
+            <a href="contact.html">Контакти</a>
+        </nav>
+        <div class="user-actions">
+            <a href="cart.html" class="cart-info" style="text-decoration: none; display: inline-block;">🛒 Количка: (<span id="cartCount">0</span>)</a>
+        </div>
+    </header>
+
+    <!-- Съдържание на кошницата -->
+    <main class="contact-main">
+        <div class="contact-container" style="max-width: 700px;">
+            <h2 id="cartTitleText">Вашата покупателна кошница</h2>
+            <p>Прегледайте избраните от вас артикули преди финализиране.</p>
+
+            <div id="cartItemsList" style="text-align: left; margin: 20px 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 20px 0;">
+                <p style="color: var(--text-muted); text-align: center;">Кошницата ви в момента е празна.</p>
+            </div>
+
+            <!-- Въвеждане на промо код -->
+            <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+                <input type="text" id="promoInput" placeholder="Въведете вашия промо код" style="padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; flex: 1;">
+                <button onclick="applyCartPromo()" class="filter-btn" style="border-radius: 8px;">Приложи</button>
+            </div>
+            <div id="cartDiscountMsg" style="margin-bottom: 15px; font-weight: bold; font-size: 14px;"></div>
+        </div style="font-size: 18px; font-weight: bold; margin-bottom: 20px; text-align: right;">
+            Обща сума: <span id="cartTotalPrice" style="color: var(--primary-color);">0.00 лв.</span>
+        </div>
+
+<!-- Бутон за изчистване на цялата количка -->
+<div style="margin-bottom: 15px; text-align: right;">
+    <button onclick="clearEntireCart()" style="background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Изчисти количката</button>
+</div>
+   
+<!-- Бутон за връщане към пазаруването -->
+<div style="margin-bottom: 20px;">
+    <a href="index.html" style="display: inline-block; background-color: #3498db; color: white; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-weight: bold;">← Продължи пазаруването</a>
+</div>
+<div style="margin-bottom: 10px;">
+        <label>Бележка към поръчката (незадължително):</label><br>
+        <input type="text" id="checkoutNote" placeholder="Напр. удобен час за доставка" style="width: 100%; padding: 8px; margin-top: 5px;">
+    </div>
+    
+    <!-- Данни за доставка -->
+    <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; text-align: left;">
+        <h3>Данни за доставка</h3>
+        <div style="margin-bottom: 10px;">
+            <label>Имена:</label><br>
+            <input type="text" id="checkoutName" placeholder="Въведете вашите имена" style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Телефон:</label><br>
+            <input type="text" id="checkoutPhone" placeholder="Телефон за връзка" style="width: 100%; padding: 8px; margin-top: 5px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Адрес за доставка или офис на куриер:</label><br>
+            <textarea id="checkoutAddress" placeholder="Населено място, улица, бл., вх. или име на офис на Еконт/Спиди" style="width: 100%; padding: 8px; margin-top: 5px; height: 60px;"></textarea>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Изберете куриер:</label><br>
+            <select id="shippingMethod" style="width: 100%; padding: 8px; margin-top: 5px;">
+                <option value="Econt">Еконт (до офис или адрес)</option>
+                <option value="Speedy">Спиди (до офис или адрес)</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="checkoutOrder()" class="submit-btn">Финализирай поръчката</button>
+</div>
+        </div>
+    </main>
+
+    <!-- Футър -->
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Бързи връзки</h3>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Контакти</h3>
+            <p>Email: hristiqni642@gmail.com</p>
+            <p>Телефон: 0879870112</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

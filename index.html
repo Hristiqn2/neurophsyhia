@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neuropsychia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Нов Спайдърмен с картинка -->
+    <div class="spiderman-container">
+        <div class="web-string"></div>
+        <img src="spider-man.png" alt="Spider-Man" class="spider-img">
+    </div>
+
+    <!-- Навигация -->
+    <header class="site-header">
+        <div style="font-family: monospace; letter-spacing: 3px; font-weight: 900; font-size: 20px;">
+            <span style="color: #ff5722;">n</span><span style="color: #3498db;">e</span><span style="color: #2ecc71;">u</span><span style="color: #f1c40f;">r</span><span style="color: #9b59b6;">o</span><span style="color: #fff;">psychia</span>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html" class="active-link">Начало</a>
+            <a href="contact.html">Контакти</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Търси...">
+            <button onclick="searchAction()">Търси</button>
+        </div>
+      
+        <div class="user-actions">
+             <button id="profileBtn">Акаунт / Регистрация</button>
+             <a href="cart.html" class="cart-info" style="text-decoration: none; display: inline-block;">Количка: (<span id="cartCount">0</span>)</a>
+             <button onclick="toggleDarkMode()" style="background: none; border: 1px solid var(--text-color, #333); color: inherit; padding: 5px 10px; cursor: pointer; border-radius: 4px; margin-left: 10px;">🌙 Тъмна тема</button>
+         </div>
+
+    <!-- Самостоятелен банер на отделен ред -->
+    <section class="banner-single">
+        <div class="banner-image-container">
+          <img src="image.png" alt="Баланс между логика и креативност" class="banner-main-img">
+       </div>
+    </section>
+
+    <!-- Бургер меню за бърза търсачка / филтри -->
+    <section class="filter-dropdown-section">
+        <button class="filter-toggle-btn" onclick="toggleFilterMenu()">
+            ☰ Филтри и сортиране
+       </button>
+       <div class="filter-menu" id="filterMenu" style="display: none;">
+           <button class="filter-btn active" onclick="filterProducts('all')">Всички</button>
+           <button class="filter-btn" onclick="filterProducts('герои')">Герои</button>
+           <button class="filter-btn" onclick="filterProducts('колекции')">Колекции</button>
+           <button class="filter-btn" onclick="sortProducts('asc')">Цена: Ниска към Висока</button>
+          <button class="filter-btn" onclick="sortProducts('desc')">Цена: Висока към Ниска</button>
+       </div>
+    </section>
+
+    <!-- Единствена секция за най-новите продукти -->
+    <section class="products-section">
+        <h2>Най-новите продукти</h2>
+        <div class="products-grid" id="productsGrid">
+             <!-- Продуктите се зареждат динамично от JavaScript -->
+        </div>
+    </section>
+
+    <!-- Най-новите продукти -->
+    <section class="products-section">
+        <h2>Най-новите продукти</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Продуктите се зареждат динамично от JavaScript -->
+        </div>
+    </section>
+
+    <!-- Модален прозорец за Регистрация -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Регистрация</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Регистрирайте се с имейл, за да получите еднократен промо код за отстъпка!</p>
+            <form onsubmit="handleRegistration(event)">
+                <input type="email" id="regEmail" placeholder="Въведете вашия имейл" required>
+                <button type="submit" class="submit-btn">Вземи промо код</button>
+            </form>
+            <div id="promoResult" style="margin-top: 15px; font-weight: bold; font-size: 14px;"></div>
+        </div>
+    </div>
+
+    <!-- Футър -->
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Бързи връзки</h3>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Контакти</h3>
+            <p>Email: hristiqni642@gmail.com</p>
+            <p>Телефон: 0879870112</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

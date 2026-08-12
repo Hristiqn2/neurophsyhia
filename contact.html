@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти - neuropsychia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Навигация -->
+  <header class="site-header">
+        <div style="font-family: monospace; letter-spacing: 3px; font-weight: 900; font-size: 20px;">
+            <span style="color: #ff5722;">n</span><span style="color: #3498db;">e</span><span style="color: #2ecc71;">u</span><span style="color: #f1c40f;">r</span><span style="color: #9b59b6;">o</span><span style="color: #fff;">psychia</span>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Начало</a>
+            <a href="contact.html" class="active-link">Контакти</a>
+        </nav>
+        <div class="user-actions">
+            <a href="cart.html" class="cart-info" style="text-decoration: none; display: inline-block;">🛒 Количка: (<span id="cartCount">0</span>)</a>
+        </div>
+    </header>
+
+    <!-- Съдържание Контакти -->
+    <main class="contact-main">
+        <div class="contact-container">
+            <h2>Свържете се с нас</h2>
+            <p>Имате въпроси или нужда от съдействие? Пишете ни!</p>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Съобщението е изпратено успешно!');">
+                <input type="text" placeholder="Вашето име" required>
+                <input type="email" placeholder="Вашият имейл" required>
+                <textarea rows="5" placeholder="Вашето съобщение..." required></textarea>
+                <button type="submit" class="submit-btn">Изпрати съобщение</button>
+            </form>
+
+            <div class="contact-info-box">
+                <p><strong>Имейл:</strong> hristiqni642@gmail.com</p>
+                <p><strong>Телефонен номер:</strong> 0879870112</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футър -->
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Бързи връзки</h3>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Контакти</h3>
+            <p>Email: hristiqni642@gmail.com</p>
+            <p>Телефон: 0879870112</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
